@@ -1,0 +1,19 @@
+{
+  "name": "webrtc-call",
+  "version": "2.0.0",
+  "description": "अडियो र भिडियो कल प्रणाली — WebRTC + Socket.IO (कोठा-आधारित, ४ जनासम्म)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "socket.io": "^4.7.5"
+  },
+  "keywords": ["webrtc", "video-call", "audio-call", "socket.io"],
+  "license": "MIT"
+}

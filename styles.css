@@ -1,0 +1,200 @@
+:root {
+  --bg: #0e1116;
+  --panel: #171b22;
+  --panel-2: #1f2430;
+  --line: #2b3240;
+  --text: #e8ecf3;
+  --muted: #9aa4b5;
+  --primary: #4f8cff;
+  --primary-ink: #fff;
+  --danger: #ef4444;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --radius: 14px;
+  font-family: "Noto Sans Devanagari", "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.hidden { display: none !important; }
+.grow { flex: 1; }
+h1 { margin: 0 0 4px; font-size: 1.5rem; }
+
+/* ── फारम घटक ── */
+.field { display: block; margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.field > span, .field > legend { display: block; margin-bottom: 6px; font-size: .85rem; color: var(--muted); padding: 0; }
+.field small { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+input[type="text"], select {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+input[type="text"]:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.error { color: #fca5a5; background: #3b1618; border: 1px solid #6b2226; padding: 10px 12px; border-radius: 10px; margin: 0 0 14px; font-size: .9rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); font: inherit; cursor: pointer;
+}
+.btn:hover { background: #283042; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.btn-primary:hover { background: #3f7bf0; }
+.btn-small { padding: 7px 12px; font-size: .85rem; }
+.icon-btn { padding: 10px; width: 42px; height: 42px; flex: none; }
+.btn svg, .ctl svg, .chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.segmented label { margin: 0; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span { display: block; text-align: center; padding: 8px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.segmented input:checked + span { background: var(--primary); color: #fff; }
+.segmented input:focus-visible + span { outline: 2px solid #fff; }
+
+/* ── लबी ── */
+.screen { min-height: 100%; }
+#lobby { display: grid; place-items: center; padding: 20px 16px; }
+.card { width: 100%; max-width: 920px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+.sub { margin: 0 0 20px; color: var(--muted); }
+.lobby-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+.preview { position: relative; aspect-ratio: 4 / 3; background: #000; border-radius: var(--radius); overflow: hidden; }
+.preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.preview-off { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; background: var(--panel-2); color: var(--muted); }
+.meter { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 6px; background: rgba(255,255,255,.18); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .08s linear; }
+.tips { margin: 20px 0 0; padding-left: 20px; color: var(--muted); font-size: .85rem; }
+
+.avatar {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: 1.9rem; font-weight: 600;
+}
+
+/* ── कल स्क्रिन ── */
+#call { display: flex; flex-direction: column; height: 100dvh; min-height: 0; position: relative; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
+.room-label { font-size: .95rem; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.net.good { color: var(--ok); } .net.fair { color: var(--warn); } .net.poor { color: var(--danger); }
+
+.stage { flex: 1; min-height: 0; display: flex; position: relative; }
+.grid {
+  flex: 1; min-width: 0; padding: 12px; display: grid; gap: 10px;
+  grid-template-columns: 1fr; grid-auto-rows: 1fr;
+}
+.grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); }
+.grid[data-count="3"], .grid[data-count="4"] { grid-template-columns: repeat(2, 1fr); }
+.grid[data-count="5"], .grid[data-count="6"] { grid-template-columns: repeat(3, 1fr); }
+.grid[data-count="7"], .grid[data-count="8"] { grid-template-columns: repeat(4, 1fr); }
+
+.tile { position: relative; background: var(--panel-2); border-radius: var(--radius); overflow: hidden; min-height: 0; border: 2px solid transparent; transition: border-color .15s; }
+.tile.speaking { border-color: var(--ok); }
+.tile video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.tile.local.mirror video { transform: scaleX(-1); }
+.tile.contain video { object-fit: contain; }
+.tile .off { position: absolute; inset: 0; display: grid; place-items: center; background: var(--panel-2); }
+.tile .name { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: .8rem; }
+.tile .name .muted-ico { display: none; color: #fca5a5; }
+.tile.muted .name .muted-ico { display: inline-flex; }
+.tile .status { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: .72rem; color: var(--warn); }
+.tile .status:empty { display: none; }
+
+.chat { width: 330px; max-width: 100%; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); }
+.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
+.chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 85%; padding: 7px 11px; border-radius: 12px; background: var(--panel-2); align-self: flex-start; overflow-wrap: anywhere; }
+.msg.me { align-self: flex-end; background: #25407a; }
+.msg .meta { font-size: .72rem; color: var(--muted); margin-bottom: 1px; }
+.msg.sys { align-self: center; background: none; color: var(--muted); font-size: .8rem; }
+.chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+
+.controls { display: flex; justify-content: center; gap: 12px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
+.ctl { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--panel-2); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.ctl:hover { background: #2a3142; }
+.ctl svg { width: 22px; height: 22px; }
+.ctl.off { background: #3b1618; color: #fca5a5; }
+.ctl.on { background: var(--primary); color: #fff; }
+.ctl.danger { background: var(--danger); color: #fff; }
+.ctl.danger svg { transform: rotate(135deg); }
+.ctl:focus-visible, .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.badge { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--danger); color: #fff; font-size: .7rem; display: grid; place-items: center; }
+
+.toasts { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 50; width: min(92vw, 420px); pointer-events: none; }
+.toast { background: #11151c; border: 1px solid var(--line); padding: 9px 14px; border-radius: 10px; font-size: .9rem; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.toast.err { border-color: #6b2226; color: #fca5a5; }
+
+/* ── मोबाइल ── */
+@media (max-width: 760px) {
+  .lobby-grid { grid-template-columns: 1fr; }
+  .card { padding: 16px; border-radius: 16px; }
+  .grid { padding: 8px; gap: 8px; }
+  .grid[data-count="2"] { grid-template-columns: 1fr; }
+  .grid[data-count="3"], .grid[data-count="4"] { grid-template-columns: 1fr 1fr; }
+  .grid[data-count="5"], .grid[data-count="6"], .grid[data-count="7"], .grid[data-count="8"] { grid-template-columns: 1fr 1fr; }
+  .chat { position: absolute; inset: 0; width: 100%; z-index: 10; border-left: 0; }
+  .room-label { max-width: 28vw; }
+  #copyLink { font-size: 0; gap: 0; }
+  #copyLink svg { width: 18px; height: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ═════════ मोबाइल (फोन) विशेष ═════════ */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior: none; }
+button, .segmented span { touch-action: manipulation; }
+
+@media (max-width: 760px) {
+  /* iPhone Safari ले १६px भन्दा सानो इनपुटमा स्वतः zoom गर्छ */
+  input[type="text"], select { font-size: 16px; padding: 13px 12px; }
+  .btn { min-height: 46px; }
+  .segmented span { padding: 11px; }
+
+  #lobby {
+    place-items: start center;
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .preview { aspect-ratio: 3 / 4; max-height: 42vh; width: 100%; }
+  .tips { display: none; }
+  /* फोनमा माइक/क्यामेरा छनोट लुकाउने (आफैँ ठीक उपकरण छानिन्छ) */
+  .field:has(#micSelect), #camField { display: none; }
+  #joinBtn { min-height: 52px; font-size: 1.05rem; }
+  #joinForm > .row:last-child { position: sticky; bottom: 0; padding: 10px 0 4px; background: var(--panel); }
+
+  .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
+
+  /* दुई जनाको कल: अर्को व्यक्ति पूरा स्क्रिनमा, आफू सानो कुनामा */
+  .grid[data-count="2"] { display: block; position: relative; padding: 0; }
+  .grid[data-count="2"] .tile:not(.local) { position: absolute; inset: 0; border-radius: 0; }
+  .grid[data-count="2"] .tile.local {
+    position: absolute; z-index: 2; right: 10px; top: 10px;
+    width: 28%; max-width: 130px; aspect-ratio: 3 / 4;
+    box-shadow: 0 4px 14px rgba(0,0,0,.5);
+  }
+  .grid[data-count="2"] .tile.local .name { display: none; }
+  .grid[data-count="2"] .tile.local .avatar { width: 44px; height: 44px; font-size: 1.2rem; }
+
+  .controls { gap: 10px; padding-top: 10px; }
+  .ctl { width: 54px; height: 54px; }
+}
+
+/* फोन आडो (landscape) हुँदा */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topbar { display: none; }
+  .controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); flex-direction: column; border: 0; background: rgba(23,27,34,.75); border-radius: 30px; padding: 8px; z-index: 5; }
+  .ctl { width: 44px; height: 44px; }
+  .stage { flex: 1; }
+}

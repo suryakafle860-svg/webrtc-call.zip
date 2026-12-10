@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#171b22" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="कल" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>अडियो / भिडियो कल</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ═════════ लबी: कल सुरु गर्नु अघि ═════════ -->
+  <main id="lobby" class="screen">
+    <section class="card">
+      <header class="card-head">
+        <h1>अडियो / भिडियो कल</h1>
+        <p class="sub">कोठाको कोड साझा गर्नुहोस्, अरूलाई जोडिन दिनुहोस्। कुनै खाता चाहिँदैन।</p>
+      </header>
+
+      <div class="lobby-grid">
+        <div class="preview">
+          <video id="previewVideo" autoplay muted playsinline></video>
+          <div id="previewOff" class="preview-off hidden">
+            <span class="avatar" id="previewAvatar">?</span>
+            <span id="previewOffText">भिडियो बन्द</span>
+          </div>
+          <div class="meter" title="माइकको आवाज"><i id="meterBar"></i></div>
+        </div>
+
+        <form id="joinForm" autocomplete="off" novalidate>
+          <label class="field">
+            <span>तपाईंको नाम</span>
+            <input id="nameInput" type="text" maxlength="30" placeholder="जस्तै: सीता" required />
+          </label>
+
+          <label class="field">
+            <span>कोठाको कोड</span>
+            <div class="row">
+              <input id="roomInput" type="text" maxlength="32" placeholder="abc-defg-hij" spellcheck="false" required />
+              <button type="button" id="genRoom" class="btn icon-btn" title="नयाँ कोड बनाउनुहोस्" data-icon="shuffle"></button>
+            </div>
+            <small>३–३२ अक्षर: a–z, ० – ९ र “-” मात्र</small>
+          </label>
+
+          <fieldset class="field">
+            <legend>कलको प्रकार</legend>
+            <div class="segmented" role="radiogroup">
+              <label><input type="radio" name="mode" value="video" checked /><span>भिडियो कल</span></label>
+              <label><input type="radio" name="mode" value="audio" /><span>अडियो कल</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>माइक</span>
+            <select id="micSelect"></select>
+          </label>
+          <label class="field" id="camField">
+            <span>क्यामेरा</span>
+            <select id="camSelect"></select>
+          </label>
+
+          <p id="lobbyError" class="error hidden" role="alert"></p>
+
+          <div class="row">
+            <button type="button" id="retryMedia" class="btn hidden">पुनः प्रयास</button>
+            <button type="submit" id="joinBtn" class="btn btn-primary grow">कलमा जोडिनुहोस्</button>
+          </div>
+        </form>
+      </div>
+
+      <ul class="tips">
+        <li>सुरुमा ब्राउजरले क्यामेरा/माइकको अनुमति मागेमा “अनुमति दिनुहोस्” थिच्नुहोस्।</li>
+        <li>एउटै कोठामा अधिकतम <b id="maxPeers">४</b> जना जोडिन सक्छन्।</li>
+        <li>प्रतिध्वनि (echo) नआओस् भनी एउटै कोठामा हुँदा हेडफोन प्रयोग गर्नुहोस्।</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ═════════ कल स्क्रिन ═════════ -->
+  <section id="call" class="screen hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <strong id="roomLabel" class="room-label"></strong>
+        <span id="timer" class="chip">00:00</span>
+        <span id="countChip" class="chip"><span data-icon="users"></span> <b id="countText">1</b></span>
+      </div>
+      <div class="topbar-right">
+        <span id="netBadge" class="chip net hidden"></span>
+        <button id="copyLink" class="btn btn-small"><span data-icon="copy"></span> निम्तो लिङ्क</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div id="grid" class="grid" data-count="1"></div>
+
+      <aside id="chatPanel" class="chat hidden" aria-label="च्याट">
+        <div class="chat-head">
+          <strong>च्याट</strong>
+          <button id="closeChat" class="btn icon-btn" aria-label="बन्द गर्नुहोस्" data-icon="x"></button>
+        </div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <input id="chatInput" type="text" maxlength="1000" placeholder="सन्देश लेख्नुहोस्…" />
+          <button class="btn btn-primary icon-btn" aria-label="पठाउनुहोस्" data-icon="send"></button>
+        </form>
+      </aside>
+    </div>
+
+    <footer class="controls">
+      <button id="micBtn" class="ctl" aria-label="माइक"></button>
+      <button id="camBtn" class="ctl" aria-label="क्यामेरा"></button>
+      <button id="flipBtn" class="ctl hidden" aria-label="क्यामेरा बदल्नुहोस्"></button>
+      <button id="screenBtn" class="ctl" aria-label="स्क्रिन साझा"></button>
+      <button id="chatBtn" class="ctl" aria-label="च्याट"><span id="chatBadge" class="badge hidden">0</span></button>
+      <button id="leaveBtn" class="ctl danger" aria-label="कल समाप्त"></button>
+    </footer>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
