@@ -4,7 +4,7 @@
   "description": "अडियो र भिडियो कल प्रणाली — WebRTC + Socket.IO (कोठा-आधारित, ४ जनासम्म)",
   "main": "server/index.js",
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node index.js",
     "dev": "node --watch server/index.js",
     "test": "node --test"
   },
